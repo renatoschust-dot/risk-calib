@@ -29,8 +29,12 @@ authorization, sandboxing, or human approval.
 | Rust/WASM | `wasm/` | `wasm32-wasip1` library |
 | Odin | `odin/router_odin.odin` | native CLI |
 
-All six reproduce the same 31-case fixture: **0 field differences**.
-Python ↔ Rust/Go/LuaJIT/WASM/Odin v2: **PASS 0**.
+**What is verified in CI, and what is not.** Go reproduces the 31-case fixture exactly (`go run . -in
+fixtures/inputs.json` → 31/31 identical to `expected_risk_v2.json`), and Python is the reference the fixture was
+generated from. The other four ports (Rust, LuaJIT, WASM, Odin) ship source but have **no runner in this repo**; a
+six-way comparison was run by hand on 2026-11-26 and is not reproducible from a clone. The shipped Rust leg does not
+build as-is (`lock file version 4 requires -Znext-lockfile-bump`). Until a runner exists, do not quote "six ports,
+0 differences" as a CI-verified result.
 
 ## Quick start (Python)
 
